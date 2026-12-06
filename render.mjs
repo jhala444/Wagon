@@ -41,7 +41,7 @@ for (let i = 0; i < argv.length; i++) {
 }
 const cfg = {
   html: resolve(opt.html || join(here, 'wagons-to-cars.html')), out: resolve(opt.out || 'wagons-to-cars.mp4'),
-  fps: +(opt.fps || 60), samples: +(opt.samples || 10), crf: +(opt.crf || 16), format: opt.format === 'jpeg' ? 'jpeg' : 'png',
+  fps: +(opt.fps || 60), samples: +(opt.samples || 4), crf: +(opt.crf || 16), format: opt.format === 'jpeg' ? 'jpeg' : 'png',
   lufs: +(opt.lufs || -15), stills: opt.stills ? +opt.stills : 0, audio: !opt['no-audio'], angle: opt.angle, headful: !!opt.headful,
 };
 const W = 1920, H = 1080;
