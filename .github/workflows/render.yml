@@ -53,6 +53,7 @@ jobs:
 
       - name: Render Video
         run: |
+          sed -i "s/'--enable-gpu'/'--no-sandbox', '--disable-setuid-sandbox', '--enable-unsafe-swiftshader', '--enable-gpu'/g" render.mjs
           node render.mjs \
             --html wagons-to-cars.html \
             --out wagons-to-cars.mp4 \
