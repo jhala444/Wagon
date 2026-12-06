@@ -1,0 +1,68 @@
+name: Render Wagons to Cars
+
+on:
+  workflow_dispatch:
+    inputs:
+      fps:
+        description: 'Frames per second (30 = fast, 60 = smooth)'
+        required: true
+        default: '30'
+        type: choice
+        options:
+          - '30'
+          - '60'
+      samples:
+        description: 'Blur/DOF sub-samples per frame (2-4 = fast on CPU, 10 = max quality)'
+        required: true
+        default: '3'
+        type: choice
+        options:
+          - '1'
+          - '2'
+          - '3'
+          - '6'
+          - '10'
+      format:
+        description: 'Frame transfer format (jpeg = faster, png = lossless)'
+        required: true
+        default: 'jpeg'
+        type: choice
+        options:
+          - jpeg
+          - png
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install FFmpeg & Chrome Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+
+      - name: Install Puppeteer
+        run: npm install
+
+      - name: Render Video
+        run: |
+          node render.mjs \
+            --html wagons-to-cars.html \
+            --out wagons-to-cars.mp4 \
+            --fps ${{ github.event.inputs.fps }} \
+            --samples ${{ github.event.inputs.samples }} \
+            --format ${{ github.event.inputs.format }} \
+            --angle swiftshader
+
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: wagons-to-cars-video
+          path: wagons-to-cars.mp4
